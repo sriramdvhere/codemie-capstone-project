@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "activeProfile": "codemie-sso",
+  "profiles": {
+    "codemie-sso": {
+      "codeMieProject": "sriram_dhanaraj@epam.com",
+      "provider": "ai-run-sso",
+      "codeMieUrl": "https://codemie.lab.epam.com",
+      "apiKey": "sso-provided",
+      "baseUrl": "https://codemie.lab.epam.com/code-assistant-api",
+      "model": "claude-sonnet-4-6",
+      "haikuModel": "claude-haiku-4-5-20251001",
+      "sonnetModel": "claude-sonnet-4-6",
+      "opusModel": "claude-opus-5",
+      "name": "codemie-sso"
+    }
+  },
+  "codemieAssistants": [
+    {
+      "id": "da6071cf-b2b4-4cee-9c5a-05d338431c15",
+      "name": "caps_senior_developer_agent",
+      "slug": "caps-senior-developer-agent",
+      "description": "Senior developer",
+      "project": "sriram_dhanaraj@epam.com",
+      "registeredAt": "2026-08-05T10:07:23.821Z",
+      "registrationMode": "agent",
+      "agentTargets": [
+        "claude"
+      ]
+    },
+    {
+      "id": "afb10739-8dea-48d4-8ce5-1529b07bdce1",
+      "name": "Course MCP Sriram Dhanaraj",
+      "slug": "course-mcp-sriram-dhanaraj",
+      "description": "agent to navigate to websites and explain what is in the page using puppeteer mcp",
+      "project": "sriram_dhanaraj@epam.com",
+      "registeredAt": "2026-08-05T10:07:23.832Z",
+      "registrationMode": "agent",
+      "agentTargets": [
+        "claude"
+      ]
+    }
+  ]
+}
