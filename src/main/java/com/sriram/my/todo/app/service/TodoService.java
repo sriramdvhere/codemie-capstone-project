@@ -1,16 +1,22 @@
 package com.sriram.my.todo.app.service;
 
-import com.sriram.my.todo.app.model.Todo;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
+import com.sriram.my.todo.app.model.*;
 import com.sriram.my.todo.app.repository.TodoRepository;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
+import org.springframework.stereotype.Service;
 
-import java.util.List;
+import java.time.OffsetDateTime;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 public class TodoService {
-    @Autowired
-    private TodoRepository todoRepository;
+    private final TodoRepository todoRepository;
+
+    public TodoService(TodoRepository todoRepository) {
+        this.todoRepository = todoRepository;
+    }
 
     public List<Todo> getAllTodos() {
         return todoRepository.findAll();
@@ -29,5 +35,58 @@ public class TodoService {
                 .orElseThrow(() -> new RuntimeException("Todo not found with id " + id));
         todo.setCompleted(true);
         return todoRepository.save(todo);
+    }
+
+    /**
+     * Flexible todo search: by completed, priority, dueBefore, sort field
+     */
+    public List<Todo> searchTodos(Boolean completed, Priority priority, OffsetDateTime dueBefore, Sort sort) {
+        Specification<Todo> spec = Specification.where(null);
+
+        if (completed != null) {
+            spec = spec.and((root, query, cb) -> cb.equal(root.get("completed"), completed));
+        }
+        if (priority != null) {
+            spec = spec.and((root, query, cb) -> cb.equal(root.get("priority"), priority));
+        }
+        if (dueBefore != null) {
+            spec = spec.and((root, query, cb) -> cb.lessThan(root.get("dueDate"), dueBefore));
+        }
+        return todoRepository.findAll(spec, sort);
+    }
+
+    /**
+     * Bulk mark todos as completed
+     */
+    public BulkOperationResult bulkComplete(List<Long> ids) {
+        if (ids == null || ids.isEmpty()) {
+            return new BulkOperationResult(Collections.emptyList(), Collections.emptyList(), Collections.emptyList());
+        }
+        List<Todo> found = todoRepository.findAllById(ids);
+        Set<Long> foundIds = found.stream().map(Todo::getId).collect(Collectors.toSet());
+        List<Long> notFoundIds = ids.stream().filter(id -> !foundIds.contains(id)).collect(Collectors.toList());
+
+        for (Todo todo : found) {
+            todo.setCompleted(true);
+        }
+        todoRepository.saveAll(found);
+
+        return new BulkOperationResult(ids, new ArrayList<>(foundIds), notFoundIds);
+    }
+
+    /**
+     * Bulk delete todos
+     */
+    public BulkOperationResult bulkDelete(List<Long> ids) {
+        if (ids == null || ids.isEmpty()) {
+            return new BulkOperationResult(Collections.emptyList(), Collections.emptyList(), Collections.emptyList());
+        }
+        List<Todo> found = todoRepository.findAllById(ids);
+        Set<Long> foundIds = found.stream().map(Todo::getId).collect(Collectors.toSet());
+        List<Long> notFoundIds = ids.stream().filter(id -> !foundIds.contains(id)).collect(Collectors.toList());
+
+        todoRepository.deleteAll(found);
+
+        return new BulkOperationResult(ids, new ArrayList<>(foundIds), notFoundIds);
     }
 }
