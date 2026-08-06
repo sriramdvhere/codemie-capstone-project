@@ -19,7 +19,7 @@ public class Todo {
     @Enumerated(EnumType.STRING)
     private Priority priority;
 
-    @ElementCollection
+    @ElementCollection(fetch = FetchType.EAGER)
     private Set<String> tags;
 
     public Todo() {}

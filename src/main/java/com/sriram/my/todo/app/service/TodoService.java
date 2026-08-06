@@ -5,6 +5,7 @@ import com.sriram.my.todo.app.repository.TodoRepository;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
 import java.util.*;
@@ -58,6 +59,7 @@ public class TodoService {
     /**
      * Bulk mark todos as completed
      */
+    @Transactional
     public BulkOperationResult bulkComplete(List<Long> ids) {
         if (ids == null || ids.isEmpty()) {
             return new BulkOperationResult(Collections.emptyList(), Collections.emptyList(), Collections.emptyList());
@@ -77,6 +79,7 @@ public class TodoService {
     /**
      * Bulk delete todos
      */
+    @Transactional
     public BulkOperationResult bulkDelete(List<Long> ids) {
         if (ids == null || ids.isEmpty()) {
             return new BulkOperationResult(Collections.emptyList(), Collections.emptyList(), Collections.emptyList());
