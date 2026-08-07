@@ -1,21 +1,39 @@
 package com.sriram.my.todo.app.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import java.time.OffsetDateTime;
+import java.util.Set;
 
 @Entity
 public class Todo {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String title;
-    private Boolean completed = false;
 
-    // Getters and setters
+    private boolean completed;
+
+    private OffsetDateTime dueDate;
+
+    @Enumerated(EnumType.STRING)
+    private Priority priority;
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    private Set<String> tags;
+
+    public Todo() {}
+
+    public Todo(Long id, String title, boolean completed,
+                OffsetDateTime dueDate, Priority priority, Set<String> tags) {
+        this.id = id;
+        this.title = title;
+        this.completed = completed;
+        this.dueDate = dueDate;
+        this.priority = priority;
+        this.tags = tags;
+    }
+
     public Long getId() {
         return id;
     }
@@ -32,11 +50,35 @@ public class Todo {
         this.title = title;
     }
 
-    public Boolean getCompleted() {
+    public boolean isCompleted() {
         return completed;
     }
 
-    public void setCompleted(Boolean completed) {
+    public void setCompleted(boolean completed) {
         this.completed = completed;
+    }
+
+    public OffsetDateTime getDueDate() {
+        return dueDate;
+    }
+
+    public void setDueDate(OffsetDateTime dueDate) {
+        this.dueDate = dueDate;
+    }
+
+    public Priority getPriority() {
+        return priority;
+    }
+
+    public void setPriority(Priority priority) {
+        this.priority = priority;
+    }
+
+    public Set<String> getTags() {
+        return tags;
+    }
+
+    public void setTags(Set<String> tags) {
+        this.tags = tags;
     }
 }
