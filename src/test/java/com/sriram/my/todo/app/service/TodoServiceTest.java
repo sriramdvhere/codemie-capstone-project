@@ -14,6 +14,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -114,11 +115,11 @@ class TodoServiceTest {
         BulkOperationResult r2 = todoService.bulkComplete(List.of());
 
         assertThat(r1.getRequestedIds()).isEmpty();
-        assertThat(r1.getSuccessIds()).isEmpty();
+        assertThat(r1.getProcessedIds()).isEmpty();
         assertThat(r1.getNotFoundIds()).isEmpty();
 
         assertThat(r2.getRequestedIds()).isEmpty();
-        assertThat(r2.getSuccessIds()).isEmpty();
+        assertThat(r2.getProcessedIds()).isEmpty();
         assertThat(r2.getNotFoundIds()).isEmpty();
 
         verifyNoInteractions(todoRepository);
@@ -141,9 +142,10 @@ class TodoServiceTest {
         assertThat(t2.isCompleted()).isTrue();
 
         assertThat(result.getRequestedIds()).containsExactly(1L, 2L, 999L);
-        assertThat(result.getSuccessIds()).containsExactlyInAnyOrder(1L, 2L);
+        assertThat(result.getProcessedIds()).containsExactlyInAnyOrder(1L, 2L);
         assertThat(result.getNotFoundIds()).containsExactly(999L);
 
+        @SuppressWarnings("unchecked")
         ArgumentCaptor<List<Todo>> captor = ArgumentCaptor.forClass(List.class);
         verify(todoRepository).findAllById(List.of(1L, 2L, 999L));
         verify(todoRepository).saveAll(captor.capture());
@@ -157,11 +159,11 @@ class TodoServiceTest {
         BulkOperationResult r2 = todoService.bulkDelete(List.of());
 
         assertThat(r1.getRequestedIds()).isEmpty();
-        assertThat(r1.getSuccessIds()).isEmpty();
+        assertThat(r1.getProcessedIds()).isEmpty();
         assertThat(r1.getNotFoundIds()).isEmpty();
 
         assertThat(r2.getRequestedIds()).isEmpty();
-        assertThat(r2.getSuccessIds()).isEmpty();
+        assertThat(r2.getProcessedIds()).isEmpty();
         assertThat(r2.getNotFoundIds()).isEmpty();
 
         verifyNoInteractions(todoRepository);
@@ -179,11 +181,14 @@ class TodoServiceTest {
         BulkOperationResult result = todoService.bulkDelete(List.of(1L, 2L, 999L));
 
         assertThat(result.getRequestedIds()).containsExactly(1L, 2L, 999L);
-        assertThat(result.getSuccessIds()).containsExactlyInAnyOrder(1L, 2L);
+        assertThat(result.getProcessedIds()).containsExactlyInAnyOrder(1L, 2L);
         assertThat(result.getNotFoundIds()).containsExactly(999L);
 
+        @SuppressWarnings("unchecked")
+        ArgumentCaptor<List<Todo>> captor = ArgumentCaptor.forClass(List.class);
         verify(todoRepository).findAllById(List.of(1L, 2L, 999L));
-        verify(todoRepository).deleteAll(argThat(list -> list.containsAll(List.of(t1, t2)) && list.size() == 2));
+        verify(todoRepository).deleteAll(captor.capture());
+        assertThat(captor.getValue()).containsExactlyInAnyOrder(t1, t2);
         verifyNoMoreInteractions(todoRepository);
     }
 }
