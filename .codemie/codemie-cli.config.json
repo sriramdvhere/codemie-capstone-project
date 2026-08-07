@@ -1,0 +1,56 @@
+{
+  "version": 2,
+  "activeProfile": "codemie-sso",
+  "profiles": {
+    "codemie-sso": {
+      "codeMieProject": "sriram_dhanaraj@epam.com",
+      "provider": "ai-run-sso",
+      "codeMieUrl": "https://codemie.lab.epam.com",
+      "apiKey": "sso-provided",
+      "baseUrl": "https://codemie.lab.epam.com/code-assistant-api",
+      "model": "claude-sonnet-4-6",
+      "haikuModel": "claude-haiku-4-5-20251001",
+      "sonnetModel": "claude-sonnet-4-6",
+      "opusModel": "claude-opus-5",
+      "name": "codemie-sso"
+    }
+  },
+  "codemieAssistants": [
+    {
+      "id": "2ffc3a1f-0c44-4738-91cc-44fe3183182d",
+      "name": "deploy_local",
+      "slug": "deploy-local",
+      "description": "deploy_local",
+      "project": "sriram_dhanaraj@epam.com",
+      "registeredAt": "2026-08-07T05:15:41.836Z",
+      "registrationMode": "agent",
+      "agentTargets": [
+        "claude"
+      ]
+    },
+    {
+      "id": "f9cb108f-ddad-4c95-b8ad-b4fb28fed924",
+      "name": "caps-java-tester",
+      "slug": "caps-java-tester",
+      "description": "A specialized Java testing assistant that works directly against a provided GitHub repository and branch. It checks out the specified branch, inventories and reviews existing automated tests, extends coverage by adding or refining test code only (without modifying production code), runs the project’s test suite using Maven (or other appropriate build commands when applicable), and summarizes results in a clear test report for the user. Designed for CI-like feedback: identifying failing tests, reporting errors and stack traces, highlighting newly added tests and coverage gaps, and recommending next test additions based on observed behavior and project structure.",
+      "project": "sriram_dhanaraj@epam.com",
+      "registeredAt": "2026-08-07T05:15:41.852Z",
+      "registrationMode": "agent",
+      "agentTargets": [
+        "claude"
+      ]
+    },
+    {
+      "id": "da6071cf-b2b4-4cee-9c5a-05d338431c15",
+      "name": "caps_senior_developer_agent",
+      "slug": "caps-senior-developer-agent",
+      "description": "Senior developer",
+      "project": "sriram_dhanaraj@epam.com",
+      "registeredAt": "2026-08-07T05:15:41.878Z",
+      "registrationMode": "agent",
+      "agentTargets": [
+        "claude"
+      ]
+    }
+  ]
+}
